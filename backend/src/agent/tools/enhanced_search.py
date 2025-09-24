@@ -26,13 +26,13 @@ except ImportError:
 
 
 @tool
-def enhanced_web_search(query: str, num_results: int = 10) -> str:
+def enhanced_web_search(query: str, num_results: int = 3) -> str:
     """
     Enhanced web search with multiple fallback options.
     
     Args:
         query: The search query string
-        num_results: Number of search results to return (default: 5, max: 10)
+        num_results: Number of search results to return (default: 3, max: 10)
         
     Returns:
         Formatted search results with titles, URLs, and snippets
@@ -42,12 +42,12 @@ def enhanced_web_search(query: str, num_results: int = 10) -> str:
     # Try multiple search methods in order of preference
     search_methods = [
         _try_tavily_search,
-        _try_serpapi_search,
-        _try_google_search,
-        _try_googlesearch_library,
-        _try_duckduckgo_search,
-        _try_wikipedia_search,
-        _try_news_search
+        # _try_serpapi_search,
+        # _try_google_search,
+        # _try_googlesearch_library,
+        # _try_duckduckgo_search,
+        # _try_wikipedia_search,
+        # _try_news_search
     ]
     
     for method in search_methods:
@@ -68,7 +68,7 @@ I apologize, but I'm currently unable to access external search engines due to n
 For the topic '{query}', I can offer general information and insights. Please let me know if you'd like me to provide what I know about this subject, or if you'd prefer to try the search again later."""
 
 
-def _try_tavily_search(query: str, num_results: int, search_depth: str = "advanced") -> List[Dict[str, Any]]:
+def _try_tavily_search(query: str, num_results: int, search_depth: str = "basic") -> List[Dict[str, Any]]:
     """Try Tavily Search API."""
     if not TAVILY_AVAILABLE:
         raise Exception("Tavily library not available")
@@ -592,19 +592,19 @@ def serpapi_search(query: str, num_results: int = 5) -> str:
 
 
 @tool
-def tavily_search(query: str, search_depth: str = "advanced", num_results: int = 5) -> str:
+def tavily_search(query: str, search_depth: str = "basic", num_results: int = 3) -> str:
     """
     使用Tavily搜索引擎进行网络搜索。
 
     Args:
         query: 搜索查询字符串
         search_depth: 搜索深度，可选值为"basic"或"advanced"（默认为"advanced"）
-        num_results: 返回的搜索结果数量（默认为5，最大为10）
+        num_results: 返回的搜索结果数量（默认为3，最大为10）
 
     Returns:
         格式化的搜索结果，包含标题、URL和摘要
     """
-    print(f"🔍 使用Tavily搜索: {query}")
+    print(f"🔍 使用Tavily搜索: {query}, depth: {search_depth}, n: {num_results}")
 
     try:
         results = _try_tavily_search(query, num_results, search_depth)

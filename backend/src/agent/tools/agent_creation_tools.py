@@ -8,6 +8,7 @@ from typing import Optional, Union
 from strands import Agent
 from strands.models import BedrockModel
 from strands.models.openai import OpenAIModel
+from strands.handlers.callback_handler import PrintingCallbackHandler
 from strands_tools import http_request
 logger = logging.getLogger(__name__)
 
@@ -388,7 +389,8 @@ Tools available:
                 model=model,
                 system_prompt=system_prompt,
                 tools=tools,
-                callback_handler=None  # Suppress intermediate output
+                callback_handler=PrintingCallbackHandler()
+                # callback_handler=None  # Suppress intermediate output
             )
 
             # Wrap with DeepSeek handler if this is a DeepSeek model

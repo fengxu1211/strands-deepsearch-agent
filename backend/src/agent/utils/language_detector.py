@@ -2,7 +2,9 @@
 
 import re
 from typing import Dict, Tuple
+import logging
 
+logger = logging.getLogger(__name__)
 
 class LanguageDetector:
     """Utility class for detecting the language of input text."""
@@ -15,7 +17,7 @@ class LanguageDetector:
                 r'[\u3400-\u4dbf]',  # CJK Extension A
                 r'[\uf900-\ufaff]',  # CJK Compatibility Ideographs
             ],
-            'common_words': ['的', '是', '在', '有', '和', '了', '不', '我', '你', '他', '她', '它', '这', '那', '什么', '怎么', '为什么'],
+            'common_words': ['的', '是', '在', '有', '和', '了', '不', '我', '你', '他', '她', '它', '这', '那', '什么', '怎么', '为什么', '分析', '生成', '查找', '总结'],
             'name': 'chinese'
         },
         'japanese': {
@@ -74,7 +76,7 @@ class LanguageDetector:
     }
     
     @classmethod
-    def detect_language(cls, text: str, confidence_threshold: float = 0.3) -> Tuple[str, float]:
+    def detect_language(cls, text: str, confidence_threshold: float = 0.25) -> Tuple[str, float]:
         """
         Detect the language of the given text.
         
@@ -186,5 +188,7 @@ def detect_query_language(query: str) -> str:
     Returns:
         str: Detected language code
     """
+    logger.info(f"Detecting language for query: {query}")
     language, confidence = LanguageDetector.detect_language(query)
+    logger.info(f"Detected language: {language} with confidence: {confidence:.2f}")
     return language

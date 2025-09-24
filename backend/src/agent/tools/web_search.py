@@ -6,7 +6,9 @@ from typing import List, Dict, Any
 from urllib.parse import quote_plus
 from bs4 import BeautifulSoup
 from strands import tool
+from logging import getLogger
 
+logger = getLogger(__name__)
 
 @tool
 def get_page_content(url: str, max_chars: int = 6000) -> str:
@@ -64,10 +66,10 @@ def generate_search_queries(research_topic: str, num_queries: int = 3) -> str:
     # an LLM to generate more sophisticated queries
     base_queries = [
         research_topic,
-        f"{research_topic} latest news",
-        f"{research_topic} research studies",
-        f"{research_topic} expert analysis",
-        f"{research_topic} facts statistics"
+        # f"{research_topic} latest news",
+        # f"{research_topic} research studies",
+        # f"{research_topic} expert analysis",
+        # f"{research_topic} facts statistics"
     ]
     
     # Select the most relevant queries
@@ -77,4 +79,6 @@ def generate_search_queries(research_topic: str, num_queries: int = 3) -> str:
     for i, query in enumerate(selected_queries, 1):
         formatted += f"{i}. {query}\n"
     
+    logger.info(f"{formatted}")
+
     return formatted

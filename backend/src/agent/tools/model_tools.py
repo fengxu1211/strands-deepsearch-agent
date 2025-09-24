@@ -163,7 +163,7 @@ class ModelTools:
     """Tools for creating and managing models."""
 
     @staticmethod
-    def create_bedrock_model(model_id: str) -> BedrockModel:
+    def create_bedrock_model(model_id: str, max_tokens=8192) -> BedrockModel:
         """
         Create and configure the Bedrock model.
 
@@ -175,7 +175,7 @@ class ModelTools:
         """
         # Create an actual model instance instead of just returning the ID string
         try:
-            return BedrockModel(model_id=model_id)
+            return BedrockModel(model_id=model_id, max_tokens=max_tokens)
         except Exception as e:
             logger.error(f"Failed to create Bedrock model {model_id}: {e}")
             raise

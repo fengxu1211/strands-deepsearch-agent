@@ -29,8 +29,8 @@ export const InputForm: React.FC<InputFormProps> = ({
   currentStatus = "",
 }) => {
   const [internalInputValue, setInternalInputValue] = useState("");
-  const [effort, setEffort] = useState("medium");
-  const [model, setModel] = useState("claude-3-5-sonnet");
+  const [effort, setEffort] = useState("low");
+  const [model, setModel] = useState("claude-4-sonnet");
 
   const handleInternalSubmit = (e?: React.FormEvent) => {
     if (e) e.preventDefault();
@@ -98,7 +98,7 @@ export const InputForm: React.FC<InputFormProps> = ({
         </div>
       </div>
       <div className="flex items-center justify-between">
-        {/* <div className="flex flex-row gap-2">
+        <div className="flex flex-row gap-2">
           <div className="flex flex-row gap-2 bg-neutral-700 border-neutral-600 text-neutral-300 focus:ring-neutral-500 rounded-xl rounded-t-sm pl-2  max-w-[100%] sm:max-w-[90%]">
             <div className="flex flex-row items-center text-sm">
               <Brain className="h-4 w-4 mr-2" />
@@ -136,41 +136,38 @@ export const InputForm: React.FC<InputFormProps> = ({
               Model
             </div>
             <Select value={model} onValueChange={setModel}>
-              <SelectTrigger className="w-[150px] bg-transparent border-none cursor-pointer">
+              <SelectTrigger className="w-[180px] bg-transparent border-none cursor-pointer">
                 <SelectValue placeholder="Model" />
               </SelectTrigger>
               <SelectContent className="bg-neutral-700 border-neutral-600 text-neutral-300 cursor-pointer">
                 <SelectItem
-                  value="claude-3-5-sonnet"
+                  value="claude-4-sonnet"
                   className="hover:bg-neutral-600 focus:bg-neutral-600 cursor-pointer"
                 >
                   <div className="flex items-center">
-                    <Brain className="h-4 w-4 mr-2 text-blue-400" /> Claude 3.5
-                    Sonnet
+                    <Brain className="h-4 w-4 mr-2 text-blue-400" /> Claude 4 Sonnet
                   </div>
                 </SelectItem>
                 <SelectItem
-                  value="claude-3-haiku"
+                  value="qwen-3-235B"
                   className="hover:bg-neutral-600 focus:bg-neutral-600 cursor-pointer"
                 >
                   <div className="flex items-center">
-                    <Zap className="h-4 w-4 mr-2 text-green-400" /> Claude 3
-                    Haiku
+                    <Zap className="h-4 w-4 mr-2 text-green-400" /> Qwen3-235B (comming soon)
                   </div>
                 </SelectItem>
                 <SelectItem
-                  value="claude-3-opus"
+                  value="deepseek-3-1"
                   className="hover:bg-neutral-600 focus:bg-neutral-600 cursor-pointer"
                 >
                   <div className="flex items-center">
-                    <Cpu className="h-4 w-4 mr-2 text-purple-400" /> Claude 3
-                    Opus
+                    <Cpu className="h-4 w-4 mr-2 text-purple-400" /> DeepSeek-V3.1 (comming soon)
                   </div>
                 </SelectItem>
               </SelectContent>
             </Select>
           </div>
-        </div> */}
+        </div>
       </div>
     </form>
   );

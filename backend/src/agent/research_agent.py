@@ -65,7 +65,7 @@ class ResearchAgentSystem:
             # Use Bedrock models (default)
             self.researcher_model = ModelTools.create_bedrock_model(self.config.query_generator_model)
             self.analyst_model = ModelTools.create_bedrock_model(self.config.reflection_model)
-            self.writer_model = ModelTools.create_bedrock_model(self.config.answer_model)
+            self.writer_model = ModelTools.create_bedrock_model(self.config.answer_model, max_tokens=20000)
 
         # Initialize agents with default language (will be recreated if language is auto-detected)
         if self.language_tools.auto_detect_language:

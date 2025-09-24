@@ -193,13 +193,13 @@ const convertEventsToStages = (
               if (isSearchSummary) {
                 // Always use search summary as it's the most important output for research stage
                 stage.output = event.data.stage_output;
-                console.log("🔍 Search summary preserved in research stage:", {
-                  stageId,
-                  outputLength: event.data.stage_output.length,
-                  hasSearchSummaries: !!event.data.search_summaries,
-                  searchSummariesCount:
-                    event.data.search_summaries?.length || 0,
-                });
+                // console.log("🔍 Search summary preserved in research stage:", {
+                //   stageId,
+                //   outputLength: event.data.stage_output.length,
+                //   hasSearchSummaries: !!event.data.search_summaries,
+                //   searchSummariesCount:
+                //     event.data.search_summaries?.length || 0,
+                // });
               } else if (!hasExistingSearchSummary) {
                 // Only update if we don't already have a search summary
                 stage.output = event.data.stage_output;

@@ -4,6 +4,7 @@ import pathlib
 import asyncio
 from typing import Dict, Any, List, AsyncGenerator
 from datetime import datetime
+import logging
 from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
@@ -14,6 +15,9 @@ import fastapi.exceptions
 from .research_agent import ResearchAgentSystem
 from .configuration import Configuration
 # from .simple_research_agent import ResearchAgentSystem
+
+logger = logging.getLogger(__name__)
+logger.setLevel(logging.INFO)
 
 # Define the FastAPI app
 app = FastAPI(title="Research Agent API", version="1.0.0")
@@ -119,7 +123,8 @@ async def research_stream_generator(query: str, max_research_loops: int) -> Asyn
             query=query,
             max_research_loops=max_research_loops
         ):
-            yield f"data: {json.dumps(update)}\n\n"
+            logger.debug(f"streaming content: {json.dumps(update, ensure_ascii=False)}")
+            yield f"data: {json.dumps(update, ensure_ascii=False)}\n\n"
 
     except Exception as e:
         error_data = {
@@ -140,15 +145,15 @@ async def conduct_research_stream(request: ResearchRequest):
             raise HTTPException(status_code=400, detail="No user message found")
 
         query = user_messages[-1]["content"]
-        print(f"Starting streaming research for query: {query}")
+        logger.info(f"Starting streaming research for query: {query}, loops: {request.max_research_loops}")
 
         return StreamingResponse(
             research_stream_generator(query, request.max_research_loops),
-            media_type="text/plain",
+            media_type="text/event-stream",
             headers={
                 "Cache-Control": "no-cache",
                 "Connection": "keep-alive",
-                "Content-Type": "text/event-stream",
+                # "Content-Type": "text/event-stream",
             }
         )
 
