@@ -471,7 +471,7 @@ const HumanMessageBubble: React.FC<HumanMessageBubbleProps> = ({
 }) => {
   return (
     <div
-      className={`text-white rounded-3xl break-words min-h-7 bg-neutral-700 max-w-[100%] sm:max-w-[90%] px-4 pt-3 rounded-br-lg`}
+      className={`text-white rounded-3xl break-words min-h-7 bg-neutral-700 max-w-[85%] px-4 pt-3 rounded-br-lg`}
     >
       <ReactMarkdown remarkPlugins={[remarkGfm]} components={mdComponents}>
         {typeof message.content === "string"
@@ -690,7 +690,7 @@ interface ChatMessagesViewProps {
     inputValue: string,
     effort: string,
     model: string,
-    searchEngine: string
+    reportLanguage: string
   ) => void;
   onCancel: () => void;
   liveActivityEvents: ProcessedEvent[];
@@ -818,7 +818,7 @@ const ResearchInterface: React.FC<{
       {/* Main Content */}
       <div className="flex-1 flex overflow-hidden bg-neutral-800 min-h-0">
         {/* Left Sidebar - Stages */}
-        <div className="w-80 border-r border-neutral-700 bg-neutral-900 flex-shrink-0">
+        <div className="w-72 md:w-80 lg:w-96 xl:w-80 border-r border-neutral-700 bg-neutral-900 flex-shrink-0 min-w-[250px] md:min-w-[280px]">
           <ScrollArea className="h-full">
             <div className="p-4">
               {/* Streaming indicator when report is being generated */}
@@ -856,7 +856,7 @@ const ResearchInterface: React.FC<{
         {/* Right Content Area */}
         <div className="flex-1 flex flex-col overflow-hidden bg-neutral-800">
           <ScrollArea className="h-full">
-            <div className="p-6 space-y-6">
+            <div className="p-4 md:p-6 space-y-6">
               {/* Selected Stage Output Display */}
               {stageOutputs && stageOutputs.length > 0 && selectedStage && onStageSelect && (
                 <div>
@@ -1184,7 +1184,7 @@ export function ChatMessagesView({
   // Fallback to original chat interface for backward compatibility
   return (
     <div className="flex flex-col h-full">
-      <div className="p-4 md:p-6 space-y-2 max-w-4xl mx-auto pt-16 max-h-[80vh] overflow-y-auto">
+      <div className="p-4 md:p-6 space-y-2 w-full pt-16 max-h-[80vh] overflow-y-auto">
         {messages.map((message, index) => {
           const isLast = index === messages.length - 1;
           return (

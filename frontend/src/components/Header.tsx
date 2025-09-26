@@ -8,11 +8,11 @@ interface HeaderProps {
 
 export const Header: React.FC<HeaderProps> = ({ onNewSearch }) => {
   return (
-    <header className="py-4 px-6 border-b border-neutral-700 flex justify-between items-center">
+    <header className="py-4 px-4 md:px-6 border-b border-neutral-700 flex justify-between items-center">
       <div className="flex items-center gap-2">
         <Search className="w-5 h-5 text-blue-400" />
-        <h1 className="text-xl font-semibold text-neutral-100">
-          AWS Research Agent
+        <h1 className="text-lg md:text-xl font-semibold text-neutral-100">
+          AWS Ads Research Assistant
         </h1>
       </div>
       <Button

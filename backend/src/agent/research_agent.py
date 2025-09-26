@@ -69,8 +69,8 @@ class ResearchAgentSystem:
 
         # Initialize agents with default language (will be recreated if language is auto-detected)
         if self.language_tools.auto_detect_language:
-            # For auto-detection, use English as default and recreate agents after detection
-            self._current_language = "english"
+            # For auto-detection, use Chinese as default and recreate agents after detection
+            self._current_language = "chinese"
         else:
             # Use configured language
             self._current_language = self.language_tools.language
@@ -89,7 +89,7 @@ class ResearchAgentSystem:
 
     
     
-    async def research_stream(self, query: str, max_research_loops: Optional[int] = None) -> AsyncGenerator[Dict[str, Any], None]:
+    async def research_stream(self, query: str, report_language: str, max_research_loops: Optional[int] = None) -> AsyncGenerator[Dict[str, Any], None]:
         """
         Conduct comprehensive research with streaming updates.
 
@@ -105,7 +105,7 @@ class ResearchAgentSystem:
             max_research_loops = self.config.max_research_loops
         try:
             # Language Detection (if auto-detection is enabled)
-            detected_language = self.language_tools.detect_and_set_language(query)
+            detected_language = self.language_tools.detect_and_set_language(query, report_language)
             logger.info(f"Using language: {detected_language}")
 
             # Recreate agents with detected language if it's different from current

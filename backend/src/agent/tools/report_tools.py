@@ -3,6 +3,7 @@
 import logging
 from typing import AsyncGenerator, Dict, Any
 import asyncio
+from ..prompt import AgentPrompts
 
 logger = logging.getLogger(__name__)
 
@@ -25,11 +26,7 @@ class ReportTools:
         """
         try:
             logger.info(f"Generating final report for query: '{query}'")
-            return writer_agent(
-                f"Create a comprehensive research report on '{query}' based on this analysis:\n\n"
-                f"{analysis}\n\n"
-                f"Research findings:\n{findings}"
-            )
+            return writer_agent(AgentPrompts.get_final_report_prompt(query, analysis, findings))
         except Exception as e:
             logger.error(f"Error generating final report: {e}")
             raise RuntimeError(f"Report generation failed: {str(e)}")
@@ -52,11 +49,7 @@ class ReportTools:
             logger.info(f"Generating streaming final report for query: '{query}'")
 
             # Create the prompt for the writer
-            prompt = (
-                f"Create a comprehensive research report on '{query}' based on this analysis:\n\n"
-                f"{analysis}\n\n"
-                f"Research findings:\n{findings}"
-            )
+            prompt = AgentPrompts.get_final_report_prompt(query, analysis, findings)
 
             # Use Strands Agent's stream_async method for native streaming
             async for event in writer_agent.stream_async(prompt):

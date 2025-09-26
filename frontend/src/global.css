@@ -177,6 +177,19 @@
 /* Ensure your body or html has a dark background if not already set, e.g.: */
 /* body { background-color: #0c0c0d; } */ /* This is similar to neutral-950 */
 
+/* Responsive utilities */
+@layer utilities {
+  .responsive-container {
+    @apply w-full max-w-none;
+  }
+  
+  @media (max-width: 768px) {
+    .mobile-full-width {
+      @apply w-full max-w-none;
+    }
+  }
+}
+
 /* 自定义滚动条样式 */
 @layer utilities {
   .scrollbar-custom {

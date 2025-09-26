@@ -48,6 +48,10 @@ The application supports configurable research depth, multiple search engines, a
 git clone https://github.com/superyhee/strands-deepsearch-agent
 cd strands-deepsearch-agent
 
+# 1a. Create and activate a virtual environment, then run the following command
+python -m src.agent.main
+
+# 1b. Use the following script to start the backend
 # macOS/Linux
 cd backend
 ./run_backend.sh

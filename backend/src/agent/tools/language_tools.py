@@ -4,6 +4,7 @@ import logging
 from typing import Optional, Dict, Any
 from strands import Agent
 from ..utils.language_detector import detect_query_language, LanguageDetector
+from ..prompt import PromptConstants
 
 logger = logging.getLogger(__name__)
 
@@ -21,7 +22,7 @@ class LanguageTools:
         self.auto_detect_language = (language == "auto")
         self._current_language = "english"
         
-    def detect_and_set_language(self, query: str) -> str:
+    def detect_and_set_language(self, query: str, report_language: str) -> str:
         """
         Detect the language of the query.
 
@@ -31,6 +32,12 @@ class LanguageTools:
         Returns:
             str: The detected or configured language
         """
+        # 优先使用前端提供的语言
+        if report_language:
+            logger.info(f"Set report language: {report_language}'")
+            self._current_language = report_language
+            return report_language
+
         if self.auto_detect_language:
             detected_language = detect_query_language(query)
             logger.info(f"Auto-detected language: {detected_language} for query: '{query[:50]}...'")
@@ -120,38 +127,49 @@ class LanguageTools:
         query_lower = query.lower()
 
         # Question patterns
-        question_words = ['what', 'how', 'why', 'when', 'where', 'who', 'which',
-                         '什么', '如何', '怎么', '为什么', '什么时候', '哪里', '谁', '哪个',
-                         '何', 'なに', 'どう', 'なぜ', 'いつ', 'どこ', 'だれ', 'どの',
-                         '무엇', '어떻게', '왜', '언제', '어디', '누구', '어느']
+        all_question_words = []
+        for lang_words in PromptConstants.QUESTION_WORDS.values():
+            all_question_words.extend(lang_words)
+        question_words = all_question_words
 
         if any(word in query_lower for word in question_words):
-            if any(word in query_lower for word in ['how', '如何', '怎么', 'どう', '어떻게']):
+            all_how_words = []
+            for lang_words in PromptConstants.HOW_TO_WORDS.values():
+                all_how_words.extend(lang_words)
+            if any(word in query_lower for word in all_how_words):
                 return "📚 How-to / Process Inquiry"
-            elif any(word in query_lower for word in ['what', '什么', 'なに', '무엇']):
+            
+            all_what_words = []
+            for lang_words in PromptConstants.WHAT_WORDS.values():
+                all_what_words.extend(lang_words)
+            if any(word in query_lower for word in all_what_words):
                 return "🔍 Definition / Concept Research"
-            elif any(word in query_lower for word in ['why', '为什么', 'なぜ', '왜']):
+            
+            all_why_words = []
+            for lang_words in PromptConstants.WHY_WORDS.values():
+                all_why_words.extend(lang_words)
+            if any(word in query_lower for word in all_why_words):
                 return "🤔 Causal Analysis"
             else:
                 return "❓ General Question"
 
         # Topic research patterns
-        elif any(word in query_lower for word in ['trend', 'development', 'future', 'latest', 'recent',
-                                                 '趋势', '发展', '未来', '最新', '最近',
-                                                 'トレンド', '発展', '未来', '最新', '最近',
-                                                 '트렌드', '발전', '미래', '최신', '최근']):
+        all_trend_words = []
+        for lang_words in PromptConstants.TREND_WORDS.values():
+            all_trend_words.extend(lang_words)
+        if any(word in query_lower for word in all_trend_words):
             return "📈 Trend Analysis"
 
-        elif any(word in query_lower for word in ['compare', 'vs', 'versus', 'difference',
-                                                 '比较', '对比', '区别',
-                                                 '比較', '対比', '違い',
-                                                 '비교', '대비', '차이']):
+        all_compare_words = []
+        for lang_words in PromptConstants.COMPARE_WORDS.values():
+            all_compare_words.extend(lang_words)
+        if any(word in query_lower for word in all_compare_words):
             return "⚖️ Comparative Analysis"
 
-        elif any(word in query_lower for word in ['market', 'industry', 'business', 'company',
-                                                 '市场', '行业', '商业', '公司',
-                                                 '市場', '業界', 'ビジネス', '会社',
-                                                 '시장', '업계', '비즈니스', '회사']):
+        all_market_words = []
+        for lang_words in PromptConstants.MARKET_WORDS.values():
+            all_market_words.extend(lang_words)
+        if any(word in query_lower for word in all_market_words):
             return "💼 Market/Business Research"
 
         else:

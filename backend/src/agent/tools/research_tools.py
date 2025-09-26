@@ -5,22 +5,15 @@ from datetime import datetime
 from typing import Dict, Any, List, AsyncGenerator, Optional, Union, Literal, Tuple
 import asyncio
 import re
+from ..prompt import AgentPrompts, PromptConstants
 
 logger = logging.getLogger(__name__)
 
 class ResearchTools:
     """Tools for conducting research and analyzing findings."""
     
-    # Constants for status phrases that indicate additional research is needed
-    ADDITIONAL_RESEARCH_PHRASES = [
-        "additional research needed", 
-        "more information required", 
-        "knowledge gap",
-        "insufficient information",
-        "知识空白",
-        "不够清晰",
-        "额外研究",
-    ]
+    # Use constants from centralized prompts
+    ADDITIONAL_RESEARCH_PHRASES = PromptConstants.ADDITIONAL_RESEARCH_PHRASES
     
     @staticmethod
     def needs_additional_research(analysis_text: str) -> bool:
@@ -50,10 +43,7 @@ class ResearchTools:
         """
         try:
             logger.info(f"Conducting initial research on: '{query}'")
-            return researcher_agent(
-                f"Research the following topic comprehensively: '{query}'. "
-                f"Use your tools to gather information from multiple reliable sources."
-            )
+            return researcher_agent(AgentPrompts.get_research_step_prompt(query))
         except Exception as e:
             logger.error(f"Error during initial research: {e}")
             raise RuntimeError(f"Research step failed: {str(e)}")
@@ -74,10 +64,7 @@ class ResearchTools:
         try:
             logger.info(f"Conducting initial research on: '{query}'")
 
-            prompt = (
-                f"Research the following topic comprehensively: '{query}'. "
-                f"Use your tools to gather information from multiple reliable sources."
-            )
+            prompt = AgentPrompts.get_research_step_prompt(query)
 
             # Call researcher agent directly (non-streaming)
             research_result = researcher_agent(prompt)
@@ -114,10 +101,7 @@ class ResearchTools:
         """
         try:
             logger.info(f"Analyzing findings for query: '{query}'")
-            return analyst_agent(
-                f"Analyze these research findings about '{query}' and determine if additional research is needed:\n\n"
-                f"{findings}"
-            )
+            return analyst_agent(AgentPrompts.get_analysis_prompt(query, findings))
         except Exception as e:
             logger.error(f"Error during analysis: {e}")
             raise RuntimeError(f"Analysis step failed: {str(e)}")
@@ -139,10 +123,7 @@ class ResearchTools:
         try:
             logger.info(f"Conducting analysis for query: '{query}'")
 
-            prompt = (
-                f"Analyze these research findings about '{query}' and determine if additional research is needed:\n\n"
-                f"{findings}"
-            )
+            prompt = AgentPrompts.get_analysis_prompt(query, findings)
 
             # Call analyst agent directly (non-streaming)
             analysis_result = analyst_agent(prompt)
@@ -179,11 +160,7 @@ class ResearchTools:
         """
         try:
             logger.info(f"Conducting additional research for query: '{query}'")
-            return researcher_agent(
-                f"Based on this analysis, conduct additional targeted research on '{query}':\n\n"
-                f"{analysis}\n\n"
-                f"Focus on filling the identified knowledge gaps."
-            )
+            return researcher_agent(AgentPrompts.get_additional_research_prompt(query, analysis))
         except Exception as e:
             logger.error(f"Error during additional research: {e}")
             raise RuntimeError(f"Additional research step failed: {str(e)}")
@@ -205,10 +182,7 @@ class ResearchTools:
 
             # For now, conduct regular research and generate mock search summaries
             # This is a simplified implementation that can be enhanced later
-            research_findings = researcher_agent(
-                f"Research the following topic comprehensively: '{query}'. "
-                f"Use your tools to gather information from multiple reliable sources."
-            )
+            research_findings = researcher_agent(AgentPrompts.get_research_step_prompt(query))
 
             # Generate mock search summaries based on the research findings
             search_summaries = ResearchTools.generate_mock_search_summaries(query, str(research_findings))

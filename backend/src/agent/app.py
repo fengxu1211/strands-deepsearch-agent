@@ -43,6 +43,7 @@ class ResearchRequest(BaseModel):
     messages: List[Dict[str, str]]
     max_research_loops: int = 2
     initial_search_query_count: int = 3
+    report_language: str = "chinese"
 
 
 class ResearchResponse(BaseModel):
@@ -112,7 +113,7 @@ class ResearchResponse(BaseModel):
 #         raise HTTPException(status_code=500, detail=str(e))
 
 
-async def research_stream_generator(query: str, max_research_loops: int) -> AsyncGenerator[str, None]:
+async def research_stream_generator(query: str, max_research_loops: int, report_language: str = "chinese") -> AsyncGenerator[str, None]:
     """Generate streaming research updates."""
     try:
         # Send initial status
@@ -121,7 +122,8 @@ async def research_stream_generator(query: str, max_research_loops: int) -> Asyn
         # Start research with streaming callback
         async for update in research_system.research_stream(
             query=query,
-            max_research_loops=max_research_loops
+            max_research_loops=max_research_loops,
+            report_language=report_language
         ):
             logger.debug(f"streaming content: {json.dumps(update, ensure_ascii=False)}")
             yield f"data: {json.dumps(update, ensure_ascii=False)}\n\n"
@@ -148,7 +150,7 @@ async def conduct_research_stream(request: ResearchRequest):
         logger.info(f"Starting streaming research for query: {query}, loops: {request.max_research_loops}")
 
         return StreamingResponse(
-            research_stream_generator(query, request.max_research_loops),
+            research_stream_generator(query, request.max_research_loops, request.report_language),
             media_type="text/event-stream",
             headers={
                 "Cache-Control": "no-cache",

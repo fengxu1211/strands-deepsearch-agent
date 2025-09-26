@@ -125,7 +125,7 @@ export default function App() {
       submittedInputValue: string,
       effort: string,
       model: string,
-      searchEngine: string
+      reportLanguage: string
     ) => {
       if (!submittedInputValue.trim()) return;
       setProcessedEventsTimeline([]);
@@ -162,7 +162,7 @@ export default function App() {
         messages: newMessages,
         initial_search_query_count: initial_search_query_count,
         max_research_loops: max_research_loops,
-        search_engine: searchEngine,
+        report_language: reportLanguage,
       });
     },
     [researchAgent]
@@ -185,7 +185,7 @@ export default function App() {
   return (
     <div className="flex flex-col h-screen bg-neutral-800 text-neutral-100 font-sans antialiased">
       <Header onNewSearch={handleNewSearch} />
-      <main className="flex-1 flex flex-col overflow-hidden max-w-4xl mx-auto w-full">
+      <main className="flex-1 flex flex-col overflow-hidden w-full">
         <div
           className={`flex-1 overflow-y-auto ${
             researchAgent.messages.length === 0 && !researchAgent.isLoading

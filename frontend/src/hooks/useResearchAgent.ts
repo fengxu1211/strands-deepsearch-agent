@@ -10,6 +10,7 @@ export interface ResearchRequest {
   messages: Message[];
   max_research_loops: number;
   initial_search_query_count: number;
+  report_language: string;
 }
 
 export interface ResearchResponse {
@@ -109,6 +110,7 @@ export function useResearchAgent(apiUrl: string): UseResearchAgentReturn {
           messages: backendMessages,
           max_research_loops: data.max_research_loops,
           initial_search_query_count: data.initial_search_query_count,
+          report_language: data.report_language,
         };
 
         // Create EventSource for streaming
