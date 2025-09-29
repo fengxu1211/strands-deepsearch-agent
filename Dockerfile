@@ -37,7 +37,7 @@ WORKDIR /app/backend
 RUN pip install --no-cache-dir -e .
 
 # Expose port
-EXPOSE 8000
+EXPOSE 8001
 
 # Start the Strands Agent API server
 CMD ["python", "-m", "agent.main"]

@@ -63,7 +63,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
         hasHistory={false}
         currentProgress={currentProgress}
         currentStatus={currentStatus}
-        onShowDeepSearch={onShowDeepSearch}
+        // onShowDeepSearch={onShowDeepSearch}
       />
     </div>
   </div>

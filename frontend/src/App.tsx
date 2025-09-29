@@ -19,7 +19,7 @@ export default function App() {
 
   const apiUrl = import.meta.env.DEV
     ? "http://localhost:8001"
-    : "http://localhost:8123";
+    : "http://localhost:8001";
 
   const researchAgent = useResearchAgent(apiUrl);
 

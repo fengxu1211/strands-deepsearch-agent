@@ -1174,7 +1174,7 @@ export function ChatMessagesView({
             hasHistory={messages.length > 0}
             currentProgress={currentProgress}
             currentStatus={currentStatus}
-            onShowDeepSearch={onShowDeepSearch}
+            // onShowDeepSearch={onShowDeepSearch}
           />
         </div>
       </div>
@@ -1227,7 +1227,7 @@ export function ChatMessagesView({
         hasHistory={messages.length > 0}
         currentProgress={currentProgress}
         currentStatus={currentStatus}
-        onShowDeepSearch={onShowDeepSearch}
+        // onShowDeepSearch={onShowDeepSearch}
       />
     </div>
   );
